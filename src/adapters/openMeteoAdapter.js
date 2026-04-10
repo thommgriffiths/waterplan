@@ -19,17 +19,21 @@ export default {
       const endDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
       const startDate = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
+      const apiParams = {
+        latitude: lat,
+        longitude: lon,
+        daily: 'precipitation_sum,et0_fao_evapotranspiration',
+        start_date: startDate,
+        end_date: endDate,
+        timezone: 'auto',
+      };
+
       const resp = await axios.get('https://archive-api.open-meteo.com/v1/archive', {
-        params: {
-          latitude: lat,
-          longitude: lon,
-          daily: 'precipitation_sum,et0_fao_evapotranspiration',
-          start_date: startDate,
-          end_date: endDate,
-          timezone: 'auto',
-        },
+        params: apiParams,
         timeout: 10000,
       });
+
+      const apiUrl = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&daily=precipitation_sum,et0_fao_evapotranspiration&start_date=${startDate}&end_date=${endDate}&timezone=auto`;
 
       const daily = resp.data?.daily;
       if (daily?.precipitation_sum) {
@@ -40,7 +44,7 @@ export default {
 
         results.push({
           title: `Annual precipitation estimate for ${lat.toFixed(2)}, ${lon.toFixed(2)}`,
-          url: `https://open-meteo.com/en/docs`,
+          url: apiUrl,
           rawValue: annualPrecip,
           unit: 'mm/year',
           source: 'Open-Meteo Climate API',
@@ -60,7 +64,7 @@ export default {
 
         results.push({
           title: `Annual evapotranspiration estimate for ${lat.toFixed(2)}, ${lon.toFixed(2)}`,
-          url: `https://open-meteo.com/en/docs`,
+          url: apiUrl,
           rawValue: annualET,
           unit: 'mm/year',
           source: 'Open-Meteo Climate API',

@@ -84,9 +84,18 @@ async function processDimension(location, dimension, sourceManager, config, audi
   });
   evidence.sort((a, b) => b.internalScore - a.internalScore);
 
-  // 6. Take top N
+  // 6. Take top N, ensuring document-based evidence is represented
+  //    The spec requires URL+excerpt verification, so each dimension must include
+  //    document sources alongside any structured API data.
   const maxEvidence = config?.research?.maxEvidencePerDimension || 5;
-  evidence = evidence.slice(0, maxEvidence);
+  const docItems = evidence.filter(e => !e.directData);
+  const apiItems = evidence.filter(e => e.directData);
+  const minDocs = Math.min(2, docItems.length);
+  const maxApi = maxEvidence - minDocs;
+  evidence = [
+    ...apiItems.slice(0, maxApi),
+    ...docItems.slice(0, minDocs),
+  ];
 
   // 7. Retrieve and verify document-based evidence
   for (const ev of evidence) {
