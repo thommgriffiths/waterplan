@@ -1,0 +1,28 @@
+{
+  "retrieval": {
+    "timeoutMs": 15000,
+    "maxRedirects": 3,
+    "userAgent": "Mozilla/5.0 (compatible; WaterRiskResearchBot/2.0)"
+  },
+  "retry": {
+    "maxRetries": 2,
+    "baseDelayMs": 1000
+  },
+  "verification": {
+    "fuzzyThreshold": 0.82
+  },
+  "research": {
+    "maxEvidencePerDimension": 5,
+    "minSourcesPerClaim": 2,
+    "queryVariants": 2
+  },
+  "freshness": {
+    "water_stress": { "preferredMaxAgeYears": 5, "hardMaxAgeYears": 10 },
+    "incidents": { "preferredMaxAgeYears": 2, "hardMaxAgeYears": 5 },
+    "regulations": { "preferredMaxAgeYears": 3, "hardMaxAgeYears": 10 }
+  },
+  "output": {
+    "dir": "./output"
+  },
+  "logLevel": "info"
+}

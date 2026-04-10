@@ -1,0 +1,34 @@
+{
+  "adapters": [
+    {
+      "name": "gdelt",
+      "module": "./adapters/gdeltAdapter.js",
+      "enabled": true,
+      "config": {}
+    },
+    {
+      "name": "open-meteo",
+      "module": "./adapters/openMeteoAdapter.js",
+      "enabled": true,
+      "config": { "baseUrl": "https://api.open-meteo.com/v1" }
+    },
+    {
+      "name": "world-bank",
+      "module": "./adapters/worldBankAdapter.js",
+      "enabled": true,
+      "config": { "baseUrl": "https://api.worldbank.org/v2" }
+    },
+    {
+      "name": "usgs",
+      "module": "./adapters/usgsAdapter.js",
+      "enabled": true,
+      "config": { "baseUrl": "https://waterservices.usgs.gov/nwis" }
+    },
+    {
+      "name": "curated-sources",
+      "module": "./adapters/curatedSourcesAdapter.js",
+      "enabled": true,
+      "config": {}
+    }
+  ]
+}

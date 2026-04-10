@@ -1,0 +1,5 @@
+[
+  { "name": "Mexicali", "region": "Baja California", "country": "Mexico", "type": "Plant" },
+  { "name": "Monterrey", "region": "Nuevo León", "country": "Mexico", "type": "Plant" },
+  { "name": "Chandler", "region": "Arizona", "country": "USA", "type": "Factory" }
+]
